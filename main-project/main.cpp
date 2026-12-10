@@ -2,13 +2,9 @@
 #include <iostream>
 #include <string>
 
-const int MaxTalks = 100;
+#include "conference.h"
 
-struct Talk {
-    int start;
-    int end;
-    std::string surname, name, patronymic, topic;
-};
+const int MaxTalks = 100;
 
 // Типы указателей на функции, которые выбираются в меню.
 using Filter = bool (*)(const Talk*);
