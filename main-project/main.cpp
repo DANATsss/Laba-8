@@ -3,6 +3,7 @@
 #include <string>
 
 #include "conference.h"
+#include "processing.h"
 
 const int MaxTalks = 100;
 
@@ -216,7 +217,7 @@ int choose(const char* menu, int maximum) {
 }
 
 int main(int argc, char* argv[]) {
-    std::cout << "Лабораторная работа № 8. Система контроля версий Git\n"
+    std::cout << "Лабораторная работа № 9. Модульное тестирование\n"
               << "Вариант 2. Программа конференции\n"
               << "Автор: Ярослав Варламов\nГруппа: 26ПИнж\n";
 
@@ -241,7 +242,8 @@ int main(int argc, char* argv[]) {
 
     while (true) {
         int action = choose("\n1. Показать все доклады\n2. Фильтровать доклады\n"
-                            "3. Сортировать доклады\n0. Выход\nВыбор: ", 3);
+                            "3. Сортировать доклады\n4. Самый длинный доклад\n"
+                            "0. Выход\nВыбор: ", 4);
         if (action == 0) {
             return 0;
         }
@@ -255,7 +257,7 @@ int main(int argc, char* argv[]) {
                 int found = filterTalks(order, count, selected, filters[filter - 1]);
                 printTalks(selected, found);
             }
-        } else {
+        } else if (action == 3) {
             int method = choose("1. Пирамидальная сортировка\n2. Сортировка слиянием\n"
                                 "0. Назад\nМетод: ", 2);
             if (method != 0) {
@@ -266,6 +268,9 @@ int main(int argc, char* argv[]) {
                     printTalks(order, count);
                 }
             }
+        } else {
+            std::cout << "Длительность самого длинного доклада: "
+                      << process(talks, count) << '\n';
         }
     }
 }
