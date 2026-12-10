@@ -39,6 +39,8 @@
     <ClCompile Include="file_reader.cpp" />
     <ClInclude Include="filter.h" />
     <ClCompile Include="filter.cpp" />
+    <ClInclude Include="sort.h" />
+    <ClCompile Include="sort.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

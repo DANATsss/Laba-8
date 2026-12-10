@@ -7,6 +7,7 @@
 #endif
 
 #include "filter.h"
+#include "sort.h"
 #include <sstream>
 
 namespace {
@@ -67,11 +68,14 @@ int main(int argc, char* argv[]) {
         }
         std::vector<Talk*> selected(order.size());
         const Predicate predicates[] = {isIvanov, isLongerThan15};
+        const SortTalks methods[] = {heapSort, mergeSort};
+        const CompareTalks comparisons[] = {byDurationDescending, bySurnameAndTopic};
         for (;;) {
             switch (readChoice(
                 "\n1. Показать все доклады\n"
                 "2. Фильтровать доклады\n"
-                "0. Выход\nВыбор: ", 2)) {
+                "3. Сортировать доклады\n"
+                "0. Выход\nВыбор: ", 3)) {
             case 0:
                 return 0;
             case 1:
@@ -86,6 +90,24 @@ int main(int argc, char* argv[]) {
                     const auto count = filterTalks(order.data(), order.size(),
                                                    selected.data(), predicates[criterion - 1]);
                     showTalks(selected.data(), count);
+                }
+                break;
+            }
+            case 3: {
+                const int method = readChoice(
+                    "1. Пирамидальная сортировка\n"
+                    "2. Сортировка слиянием\n"
+                    "0. Назад\nМетод: ", 2);
+                if (method == 0) {
+                    break;
+                }
+                const int criterion = readChoice(
+                    "1. По убыванию длительности\n"
+                    "2. По возрастанию фамилии автора и темы\n"
+                    "0. Назад\nКритерий: ", 2);
+                if (criterion != 0) {
+                    methods[method - 1](order.data(), order.size(), comparisons[criterion - 1]);
+                    showTalks(order.data(), order.size());
                 }
                 break;
             }
