@@ -35,6 +35,8 @@
     <ClInclude Include="conference.h" />
     <ClInclude Include="constants.h" />
     <None Include="data.txt" />
+    <ClInclude Include="file_reader.h" />
+    <ClCompile Include="file_reader.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>
