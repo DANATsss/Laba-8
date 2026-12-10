@@ -6,6 +6,9 @@
 #include <windows.h>
 #endif
 
+#include "filter.h"
+#include <sstream>
+
 namespace {
 void printTime(int time) {
     std::cout << std::setfill('0') << std::setw(2) << time / 60 << ':'
@@ -20,6 +23,31 @@ void printTalk(const Talk& talk) {
               << talk.surname << ' ' << talk.firstName << ' ' << talk.patronymic
               << " — " << talk.topic << '\n';
 }
+void showTalks(Talk* const* data, std::size_t size) {
+    if (size == 0) {
+        std::cout << "Доклады не найдены.\n";
+        return;
+    }
+    for (std::size_t index = 0; index < size; ++index) {
+        printTalk(*data[index]);
+    }
+}
+
+int readChoice(const char* prompt, int maximum) {
+    for (std::string line;;) {
+        std::cout << prompt;
+        if (!std::getline(std::cin, line)) {
+            return 0;
+        }
+        std::istringstream input(line);
+        int command = -1;
+        char extra = '\0';
+        if (input >> command && !(input >> extra) && command >= 0 && command <= maximum) {
+            return command;
+        }
+        std::cout << "Введите номер пункта меню.\n";
+    }
+}
 }
 
 int main(int argc, char* argv[]) {
@@ -32,8 +60,36 @@ int main(int argc, char* argv[]) {
               << "Группа: 26ПИнж\n";
     try {
         auto talks = readTalks(argc > 1 ? argv[1] : "data.txt");
-        for (const Talk& talk : talks) {
-            printTalk(talk);
+        std::vector<Talk*> order;
+        order.reserve(talks.size());
+        for (Talk& talk : talks) {
+            order.push_back(&talk);
+        }
+        std::vector<Talk*> selected(order.size());
+        const Predicate predicates[] = {isIvanov, isLongerThan15};
+        for (;;) {
+            switch (readChoice(
+                "\n1. Показать все доклады\n"
+                "2. Фильтровать доклады\n"
+                "0. Выход\nВыбор: ", 2)) {
+            case 0:
+                return 0;
+            case 1:
+                showTalks(order.data(), order.size());
+                break;
+            case 2: {
+                const int criterion = readChoice(
+                    "1. Иванов Иван Иванович\n"
+                    "2. Длительность больше 15 минут\n"
+                    "0. Назад\nКритерий: ", 2);
+                if (criterion != 0) {
+                    const auto count = filterTalks(order.data(), order.size(),
+                                                   selected.data(), predicates[criterion - 1]);
+                    showTalks(selected.data(), count);
+                }
+                break;
+            }
+            }
         }
     } catch (const std::exception& error) {
         std::cerr << "Ошибка: " << error.what() << '\n';
