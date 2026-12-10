@@ -1,5 +1,14 @@
 #include <iostream>
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 int main() {
-    std::cout << "Hello, world!\n";
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+#endif
+    std::cout << "Лабораторная работа № 8. Система контроля версий Git\n"
+              << "Вариант 2. Программа конференции\n"
+              << "Автор: Ярослав Варламов\n";
+    return 0;
 }
