@@ -32,15 +32,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
-    <ClInclude Include="conference.h" />
-    <ClInclude Include="constants.h" />
     <None Include="data.txt" />
-    <ClInclude Include="file_reader.h" />
-    <ClCompile Include="file_reader.cpp" />
-    <ClInclude Include="filter.h" />
-    <ClCompile Include="filter.cpp" />
-    <ClInclude Include="sort.h" />
-    <ClCompile Include="sort.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>
