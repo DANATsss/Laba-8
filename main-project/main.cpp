@@ -28,7 +28,8 @@ int main(int argc, char* argv[]) {
 #endif
     std::cout << "Лабораторная работа № 8. Система контроля версий Git\n"
               << "Вариант 2. Программа конференции\n"
-              << "Автор: Ярослав Варламов\n";
+              << "Автор: Ярослав Варламов\n"
+              << "Группа: 26ПИнж\n";
     try {
         auto talks = readTalks(argc > 1 ? argv[1] : "data.txt");
         for (const Talk& talk : talks) {
